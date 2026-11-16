@@ -1,5 +1,6 @@
+
 // =============================================================
-// Simple Footer — Sticky Footer
+// Simple Footer — Academic Dark Cyan
 // =============================================================
 
 .site-footer {
@@ -10,15 +11,16 @@
   width: 100%;
   box-sizing: border-box;
 
-  background: #171A21 !important;
-  background-color: #171A21 !important;
+  // Dark background
+  background: #0B0E13 !important;
+  background-color: #0B0E13 !important;
 
   border: none !important;
   box-shadow: none !important;
 
   padding: 20px 0;
 
-  // 页脚自动下沉
+  // Sticky footer
   margin-top: auto !important;
 
   text-align: center;
@@ -30,18 +32,45 @@
   }
 }
 
+
+// =============================================================
+// Footer copyright
+// =============================================================
+
 .site-footer .footer-copyright {
   margin: 0;
   padding: 0;
+
   border: none;
 
-  color: #B9C9D8;
+  color: #8493A7;
+
+  font-family:
+    "Inter",
+    "Noto Sans SC",
+    sans-serif;
+
   font-size: 0.75rem;
+  font-weight: 400;
+
   line-height: 1.6;
   letter-spacing: 0.03em;
+
   text-align: center;
   text-transform: none;
+
+  a {
+    color: #08C4E8;
+    text-decoration: none;
+
+    transition: color var(--transition-fast);
+
+    &:hover {
+      color: #35D3EF;
+    }
+  }
 }
+
 
 // =============================================================
 // Sticky Footer Layout
@@ -49,10 +78,14 @@
 
 .page-wrapper {
   min-height: 100vh;
+
   display: flex;
   flex-direction: column;
+
   width: 100%;
   box-sizing: border-box;
+
+  background-color: var(--bg-primary);
 }
 
 .page-wrapper > header {
@@ -61,6 +94,7 @@
 
 .page-wrapper > main {
   flex: 1 0 auto;
+
   width: 100%;
   box-sizing: border-box;
 }

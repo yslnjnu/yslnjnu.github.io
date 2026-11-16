@@ -1,6 +1,6 @@
 
 // =============================================================
-// Navbar — Steam Dark Blue, White Text
+// Navbar — Academic Dark Cyan
 // =============================================================
 
 .navbar {
@@ -10,26 +10,30 @@
   right: 0;
   width: 100%;
 
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   padding: var(--space-3) var(--space-4);
-  transition: box-shadow var(--transition-base);
+
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+
   z-index: 1030;
 
-  // Steam dark blue glass effect
+  // Dark glass effect
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
-  background-color: rgba(23, 26, 33, 0.96) !important;
+
+  background-color: rgba(11, 14, 19, 0.94) !important;
 
   &.scrolled {
     box-shadow: var(--shadow-navbar);
   }
 }
 
-// Dark mode — keep Steam background
-[data-bs-theme="dark"] .navbar {
-  background-color: rgba(27, 40, 56, 0.96) !important;
-  border-bottom-color: rgba(255, 255, 255, 0.12);
-}
+
+// =============================================================
+// Navbar container
+// =============================================================
 
 .navbar .container {
   display: flex;
@@ -38,22 +42,42 @@
   position: relative;
 }
 
+
+// =============================================================
 // Brand
+// =============================================================
+
 .navbar-brand {
-  font-family: 'Source Serif 4', Georgia, serif;
+  font-family:
+    "Inter",
+    "Noto Sans SC",
+    sans-serif;
+
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #FFFFFF !important;
+
+  color: var(--text-primary) !important;
   font-size: 1.125rem;
+
+  transition: color var(--transition-fast);
+
+  &:hover {
+    color: var(--accent) !important;
+  }
 
   img {
     border-radius: 0;
-    opacity: 0.9;
+    opacity: 0.95;
   }
 }
 
-// Navbar menu — right aligned
+
+// =============================================================
+// Desktop navigation — right aligned
+// =============================================================
+
 @media (min-width: 768px) {
+
   .navbar .navbar-collapse {
     display: flex !important;
     flex-grow: 1;
@@ -65,92 +89,109 @@
     flex-direction: row;
     justify-content: flex-end;
     align-items: center;
+
     margin-left: auto !important;
     margin-right: 0 !important;
   }
 }
 
+
+// =============================================================
 // Navigation links
+// =============================================================
+
 .nav-link {
-  color: #FFFFFF !important;
+  color: var(--text-secondary) !important;
+
+  font-family:
+    "Inter",
+    "Noto Sans SC",
+    sans-serif;
+
   font-weight: 500;
-  font-size: 1.2rem;
+  font-size: 1.05rem;
+
   padding: var(--space-2) var(--space-3) !important;
+
   border-radius: var(--radius-sm);
-  transition: color var(--transition-fast),
-              background-color var(--transition-fast);
-  letter-spacing: 0.02em;
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
+
+  letter-spacing: 0.01em;
 
   &:hover {
-    color: #66C0F4 !important;
-    background-color: rgba(102, 192, 244, 0.10);
+    color: var(--accent) !important;
+    background-color: var(--accent-light);
   }
 
   &.active {
-    color: #66C0F4 !important;
+    color: var(--accent) !important;
     position: relative;
 
     &::after {
       content: '';
+
       position: absolute;
       bottom: 2px;
       left: var(--space-3);
       right: var(--space-3);
+
       height: 2px;
-      background-color: #66C0F4;
+
+      background-color: var(--accent);
       border-radius: 1px;
     }
   }
 }
 
-// Dark mode toggle
-.dark-mode-toggle {
-  background: none;
-  border: 1px solid #405469;
-  border-radius: var(--radius-full);
-  padding: var(--space-2);
-  color: #FFFFFF;
-  cursor: pointer;
-  font-size: 0.875rem;
-  line-height: 1;
-  transition: all var(--transition-fast);
-  display: flex;
-  align-items: center;
-  width: 2rem;
-  height: 2rem;
-  justify-content: center;
 
-  &:hover {
-    color: #66C0F4;
-    border-color: #66C0F4;
-    background-color: rgba(102, 192, 244, 0.10);
-  }
-}
+// =============================================================
+// Mobile menu toggle button
+// =============================================================
 
-// Mobile menu
 .navbar-toggler {
-  border: 1px solid #405469;
+  border: 1px solid var(--border-color);
+
   padding: var(--space-2) var(--space-3);
+
   border-radius: var(--radius-sm);
-  color: #FFFFFF;
+
+  color: var(--text-primary);
   font-size: 1rem;
 
-  &:focus {
-    box-shadow: 0 0 0 3px rgba(102, 192, 244, 0.18);
+  background-color: var(--bg-card);
+
+  &:hover {
+    border-color: var(--accent);
   }
 
-  // White hamburger icon
+  &:focus {
+    box-shadow: 0 0 0 3px var(--accent-light);
+  }
+
+  // Hamburger icon
   .navbar-toggler-icon {
     filter: invert(1);
   }
 }
 
+
+// =============================================================
+// Mobile navigation
+// =============================================================
+
 @media (max-width: 767px) {
+
   .navbar-collapse {
     padding: var(--space-4) 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-top: 1px solid var(--border-color);
+
     margin-top: var(--space-3);
-    background-color: #1B2838;
+
+    background-color: #10141A;
   }
 
   .navbar-nav {
@@ -159,7 +200,9 @@
 
   .nav-link {
     padding: var(--space-3) var(--space-4) !important;
+
     border-radius: var(--radius-md);
+
     font-size: 0.9375rem !important;
 
     &.active::after {
@@ -167,13 +210,15 @@
     }
 
     &.active {
-      background-color: rgba(102, 192, 244, 0.12);
+      background-color: var(--accent-light);
     }
   }
 
   .d-flex.align-items-center {
     padding-top: var(--space-3);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-top: 1px solid var(--border-color);
+
     margin-top: var(--space-3);
   }
 }
